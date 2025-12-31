@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* --- SPLIT SCREEN LAYOUT --- */
+        #container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- LEFT PANEL (The Card) --- */
+        #left-panel {
+            width: 35%;
+            height: 100%;
+            position: relative;
+            z-index: 10;
+            /* Darker, deeper background with overlay */
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(10, 20, 40, 0.85));
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Stronger shadow to separate from earth */
+            box-shadow: 15px 0 50px rgba(0, 0, 0, 0.95);
+            overflow: hidden;
+        }
+
+        /* Decorative glowing orb animation behind the card */
+        #left-panel::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(65, 105, 225, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(50px);
+            z-index: 0;
+            animation: floatOrb 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translate(-50%, -60%) scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        /* Glassmorphism Card Container */
+        .glass-card {
+            position: relative;
+            z-index: 2;
+            width: 80%;
+            max-width: 450px;
+            padding: 60px 40px;
+            /* Frosty glass effect */
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Typography */
+        .year-title {
+            font-family: 'Cinzel', serif;
+            font-size: 6rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 0.9;
+            /* Premium Gold Gradient */
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.2));
+            margin-bottom: 15px;
+        }
+
+        .sub-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #a0a0a0;
+            margin-bottom: 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .divider {
+            height: 1px;
+            width: 50px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 30px auto;
+            opacity: 0.6;
+        }
+
+        .wishes-container {
+            width: 100%;
+        }
+
+        .wish-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d0d0d0;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .wish-text strong {
+            display: block;
+            margin-top: 20px;
+            font-size: 1.4rem;
+            /* Cyan/Blue glow to match the orb */
+            color: #8be9fd;
+            font-weight: 600;
+            font-style: normal;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(139, 233, 253, 0.5);
+        }
+
+        /* --- RIGHT PANEL (Earth + Fireworks) --- */
+        #right-panel {
+            width: 65%;
+            height: 100%;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+            /* Flexbox helps center the giant text horizontally */
+            display: flex;
+            justify-content: center;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            /* Layer 1: Stars/Fireworks (Background) */
+        }
+
+        /* PLACE THIS in your <style> tag */
+
+        /* Styling for the new foreground canvas */
+        #fg-canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            /* z-index 20 places it in front of the Earth image (which is z-index 10) */
+            z-index: 20;
+            /* Important: allows mouse clicks to pass through to things below if needed */
+            pointer-events: none;
+        }
+
+        #fg-2-canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            /* z-index 20 places it in front of the Earth image (which is z-index 10) */
+            z-index: 0;
+            /* Important: allows mouse clicks to pass through to things below if needed */
+            pointer-events: none;
+        }
+
+        /* NEW: Giant Background Text Styling */
+        .bg-year-text {
+            position: absolute;
+            /* Positioned so the Earth covers the bottom part */
+            bottom: 40%;
+            font-family: 'Cinzel', serif;
+            font-size: 15vw;
+            /* Massive responsive size */
+            font-weight: 700;
+            margin: 0;
+            line-height: 1;
+            z-index: 5;
+            /* Layer 2: Middle (Behind Earth, In front of Stars) */
+
+            /* Cool Fading Gold Gradient */
+            /* Earth Night to Atmosphere Gradient */
+            background: linear-gradient(to top,
+                    /* 1. Deep Space & Ocean Floor */
+                    #000000 0%,
+                    #021024 5%,
+
+                    /* 2. Deep Oceans (Your Blues) */
+                    #2444af 10%,
+                    #1e50c4 15%,
+                    #247bec 20%,
+
+                    /* 3. Mid-Ocean & Shallows */
+                    #3676e4 25%,
+                    #5497ef 30%,
+                    #2b7ff4 35%,
+                    #4fa0f9 40%,
+
+                    /* 4. Transition to Land (Lighter Blue/Grey) */
+                    #6fadf8 45%,
+                    #8aa3c0 50%,
+
+                    /* 5. Land Masses & City Lights (Your Earth/Gold Tones) */
+                    #9e9479 55%,
+                    #c2b082 60%,
+                    #e7bb86 65%,
+
+                    /* 6. Bright City Clusters */
+                    #ebd86b 70%,
+                    #ebc853 75%,
+
+                    /* 7. Horizon & Sunrise Glow (Your Orange) */
+                    #ec9f3e 80%,
+                    #ec7f19 85%,
+
+                    /* 8. Atmosphere Edge (Cyan to White) */
+                    #eba428 90%,
+                    #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            /* Subtle glow and transparency to blend with space */
+            opacity: 0.25;
+            letter-spacing: -5px;
+            pointer-events: none;
+        }
+
+        #earth-image {
+            position: absolute;
+            bottom: -5%;
+            right: 0;
+            width: 110%;
+            height: auto;
+            max-height: 85vh;
+            object-fit: cover;
+            z-index: 10;
+            /* Layer 3: Foreground (Covers the text) */
+            pointer-events: none;
+        }
+
+
+        /* --- Existing .glass-card styles --- */
+        .glass-card {
+            /* ... your existing properties ... */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Ensure it has some height for the spacing to work well */
+            min-height: 500px;
+            /* Important for containing the bubbles */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- NEW CSS FOR BUBBLES & CREDIT LINE --- */
+
+        /* 1. The Credit Line at the bottom */
+        .credit-line {
+            margin-top: auto;
+            padding-top: 40px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+
+            /* NEW: Slow Blinking Animation (3 seconds loop) */
+            animation: slowBlink 2s infinite ease-in-out;
+        }
+
+        /* Define the Blink Keyframes */
+        @keyframes slowBlink {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            /* Dim state */
+            50% {
+                opacity: 1;
+            }
+
+            /* Bright state */
+        }
+
+        .credit-line span {
+            color: #8be9fd;
+            /* Cyan accent to match the theme */
+            font-weight: 600;
+        }
+
+        /* 2. The Bubbles Container */
+        .bubbles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            /* Places bubbles behind the text */
+            border-radius: inherit;
+            /* Inherits the card's rounded corners */
+            pointer-events: none;
+            /* Prevents bubbles from interfering with clicks */
+        }
+
+        /* 3. Individual Bubble Styling */
+        .bubble {
+            position: absolute;
+            bottom: -30px;
+            /* Start just below the card */
+            width: var(--size);
+            height: var(--size);
+            left: var(--left);
+            /* Bright, cyan-tinted gradient for a "magical" look */
+            background: radial-gradient(circle at 30% 30%, rgba(52, 200, 233, 0.9), rgba(139, 233, 253, 0.5));
+            border-radius: 50%;
+            /* Glowing effect */
+            box-shadow:
+                0 0 10px rgba(139, 233, 253, 0.6),
+                inset 0 0 8px rgba(255, 255, 255, 0.6);
+            /* Animation using CSS variables for randomness */
+            animation: rise var(--duration) infinite ease-in var(--delay);
+            opacity: 0;
+        }
+
+        /* 4. The Rising Animation */
+        @keyframes rise {
+            0% {
+                bottom: -30px;
+                transform: translateX(0);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.7;
+                /* Quickly become visible */
+            }
+
+            50% {
+                transform: translateX(15px);
+                /* Gentle wobble */
+            }
+
+            85% {
+                opacity: 0.5;
+            }
+
+            100% {
+                bottom: 110%;
+                /* Move all the way up and out */
+                transform: translateX(-15px);
+                opacity: 0;
+            }
+        }
+
+
+
+
+        /* --- NEW: Realistic Earth Atmospheric Glow --- */
+        .earth-glow {
+            position: absolute;
+            /* Position it so the center of the glow aligns behind the visible Earth horizon */
+            bottom: 20%;
+            left: -15%;
+            width: 150%;
+            padding-bottom: 150%;
+            /* Creates a perfect circle based on width */
+            border-radius: 50%;
+
+            /* Realistic blue/cyan atmospheric light gradient */
+            background: radial-gradient(circle at 50% 50%,
+                    rgba(246, 176, 92, 0.5) 0%,
+                    /* Bright Cyan center */
+                    rgba(225, 201, 192, 0.3) 30%,
+                    /* Medium Blue */
+                    rgba(239, 40, 30, 0.1) 60%,
+                    /* Deep blue fade */
+                    transparent 80%);
+
+            /* Heavy blur for a soft light effect */
+            filter: blur(80px);
+            /* Z-index 2 places it above stars (1) but behind text (5) and Earth (10) */
+            z-index: 2;
+            pointer-events: none;
+
+            /* Optional: subtle breathing animation */
+            animation: atmosphericPulse 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes atmosphericPulse {
+            0% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        /* --- NEW: Realistic Earth Atmospheric Glow --- */
+        .earth-glow-2 {
+            position: absolute;
+            /* Position it so the center of the glow aligns behind the visible Earth horizon */
+            bottom: 20%;
+            left: -95%;
+            width: 150%;
+            padding-bottom: 150%;
+            /* Creates a perfect circle based on width */
+            border-radius: 50%;
+
+            /* Realistic blue/cyan atmospheric light gradient */
+            background: radial-gradient(circle at 50% 50%,
+                    rgba(253, 254, 254, 1.5) 0%,
+                    /* Bright Cyan center */
+                    rgba(44, 124, 216, 0.3) 30%,
+                    /* Medium Blue */
+                    rgba(255, 255, 255, 0.1) 60%,
+                    /* Deep blue fade */
+                    transparent 80%);
+
+            /* Heavy blur for a soft light effect */
+            filter: blur(80px);
+            /* Z-index 2 places it above stars (1) but behind text (5) and Earth (10) */
+            z-index: 2;
+            pointer-events: none;
+
+            /* Optional: subtle breathing animation */
+            animation: atmosphericPulse 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes atmosphericPulse {
+            0% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        /* ======================================================= */
+        /* === MOBILE OVERLAY: Earth Background, Card Centered === */
+        /* ======================================================= */
+
+        @media screen and (max-width: 1024px) {
+
+            /* 1. CONTAINER: Allows stacking elements on top of each other */
+            #container {
+                display: block;
+                position: relative;
+                width: 100%;
+                height: 100%;
+            }
+
+            /* 2. EARTH PANEL (Background Layer) - Takes Full Screen */
+            #right-panel {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                /* Sits behind */
+            }
+
+            /* 3. CARD PANEL (Top Layer) - Transparent overlay centered on top */
+            #left-panel {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 10;
+                /* Sits on top */
+
+                /* Remove the dark solid background so we can see the Earth */
+                background: transparent;
+                box-shadow: none;
+
+                /* Center the card vertically and horizontally */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+                box-sizing: border-box;
+            }
+
+            /* Remove the glowing orb on mobile to keep it clean */
+            #left-panel::before {
+                display: none;
+            }
+
+            /* 4. CARD STYLING - Darker glass to read text over the Earth */
+            .glass-card {
+                width: 100%;
+                max-width: 400px;
+                min-height: auto;
+                padding: 30px 20px;
+
+                /* Darker background for contrast against the busy Earth/Fireworks */
+                background: rgba(0, 5, 15, 0.6);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+            }
+
+            /* 5. TYPOGRAPHY SCALING */
+            .year-title {
+                font-size: 3.5rem;
+                margin-bottom: 5px;
+            }
+
+            .sub-title {
+                font-size: 0.75rem;
+            }
+
+            .wish-text {
+                font-size: 0.9rem;
+            }
+
+            /* 6. BACKGROUND ELEMENTS */
+            .bg-year-text {
+                font-size: 40vw;
+                bottom: 30%;
+                width: 100%;
+                text-align: center;
+                left: 0;
+                opacity: 0.4;
+                /* Make it slightly more visible */
+            }
+
+            #earth-image {
+                width: 140%;
+                /* Zoom in slightly so it fills width nicely */
+                max-width: none;
+                height: auto;
+                left: -20%;
+                /* Center the zoom */
+                bottom: -5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="container">
+
+        <div id="left-panel">
+            <div class="earth-glow-2"></div>
+            <div class="glass-card">
+
+                <div class="bubbles-container">
+                    <div class="bubble" style="--size: 25px; --left: 15%; --duration: 5s; --delay: 0s;"></div>
+                    <div class="bubble" style="--size: 35px; --left: 35%; --duration: 6s; --delay: 1s;"></div>
+                    <div class="bubble" style="--size: 20px; --left: 55%; --duration: 4.5s; --delay: 2s;"></div>
+                    <div class="bubble" style="--size: 30px; --left: 75%; --duration: 5.5s; --delay: 0.5s;"></div>
+                    <div class="bubble" style="--size: 22px; --left: 90%; --duration: 4s; --delay: 1.5s;"></div>
+                </div>
+
+                <h1 class="year-title">2026</h1>
+                <p class="sub-title">Happy New Year</p>
+
+                <div class="divider"></div>
+
+                <div class="wishes-container">
+                    <div class="wish-text">
+                        "May the coming year bring you moments of peace, warmth, and endless possibilities."
+                        <strong>Joy & Success</strong>
+                    </div>
+                </div>
+
+                <div class="credit-line">
+                    Designed by <span>Chaniru Weerasinghe</span>
+                </div>
+            </div>
+            <canvas id="fg-2-canvas"></canvas>
+
+        </div>
+
+        <div id="right-panel">
+            <canvas id="canvas"></canvas>
+            <div class="earth-glow"></div>
+            <h1 class="bg-year-text">2026</h1>
+
+
+            <img src="Earth-Img-2026-.png" id="earth-image" alt="Earth view">
+            <canvas id="fg-canvas"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // --- CANVAS SETUP ---
+        // We wrap the canvas logic to only apply to the right panel size
+        const rightPanel = document.getElementById('right-panel');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let cw, ch;
+
+        function resize() {
+            // Set canvas size to match the right panel only
+            cw = rightPanel.offsetWidth;
+            ch = rightPanel.offsetHeight;
+            canvas.width = cw;
+            canvas.height = ch;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // --- ANIMATION CONFIG ---
+        const stars = [];
+        const fireworks = [];
+        const particles = [];
+        let frame = 0;
+        const random = (min, max) => Math.random() * (max - min) + min;
+
+        // --- CLASSES ---
+        class Star {
+            constructor() {
+                this.x = random(0, cw);
+                this.y = random(0, ch / 1.2); // Stars mostly in upper sky
+                this.size = random(0.5, 2);
+                this.blinkSpeed = random(0.005, 0.01);
+                this.alpha = random(0, 1);
+                this.dir = 1;
+            }
+            update() {
+                this.alpha += this.blinkSpeed * this.dir;
+                if (this.alpha >= 1 || this.alpha <= 0) this.dir *= -1;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+            }
+        }
+
+        class Firework {
+            constructor() {
+                this.x = random(cw * 0.1, cw * 0.9);
+                this.y = ch;
+                // Target: Top 20% - 40% of screen
+                // Target is now very high: Top 2% to 15% of the screen
+                this.targetY = random(ch * 0.02, ch * 0.15);
+
+                // Increased speed (was 10-14) so they can reach the top
+                this.speed = random(9, 14);
+
+                this.angle = -Math.PI / 2 + random(-0.2, 0.2);
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+                this.hue = random(0, 360);
+                this.trail = [];
+            }
+            update(index) {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 4) this.trail.shift();
+
+                // LOWER GRAVITY (Was 0.15) - Important for slow speed!
+                this.vy += 0.06;
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.vy >= 0 || this.y <= this.targetY) {
+                    createParticles(this.x, this.y, this.hue);
+                    fireworks.splice(index, 1);
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                if (this.trail.length > 0) {
+                    ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                    for (let point of this.trail) { ctx.lineTo(point.x, point.y); }
+                }
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsl(${this.hue}, 100%, 50%)`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, hue) {
+                this.x = x; this.y = y; this.hue = hue;
+                this.angle = random(0, Math.PI * 2);
+                this.speed = random(1, 6);
+                this.friction = 0.95; this.gravity = 0.05;
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+                this.alpha = 1; this.decay = random(0.005, 0.02);
+            }
+            update(index) {
+                this.vx *= this.friction; this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx; this.y += this.vy;
+                this.alpha -= this.decay;
+                if (this.alpha <= 0) particles.splice(index, 1);
+            }
+            draw() {
+                ctx.fillStyle = `hsla(${this.hue}, 100%, 60%, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function createParticles(x, y, hue) {
+            for (let i = 0; i < 60; i++) particles.push(new Particle(x, y, hue));
+        }
+
+        // --- ANIMATION LOOP ---
+        // Initialize stars
+        for (let i = 0; i < 100; i++) stars.push(new Star());
+
+        function animate() {
+            requestAnimationFrame(animate);
+            frame++;
+
+            // Clear canvas with transparency for trail effect
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(0, 0, cw, ch);
+
+            stars.forEach(star => { star.update(); star.draw(); });
+
+            if (frame % 30 === 0) fireworks.push(new Firework());
+
+            fireworks.forEach((fw, index) => { fw.update(index); fw.draw(); });
+            particles.forEach((p, index) => { p.update(index); p.draw(); });
+        }
+        animate();
+    </script>
+
+    <script>
+        (function () { // Wrap in an IIFE to avoid variable conflicts with the main script
+            const rightPanelFg = document.getElementById('right-panel');
+            const fgCanvas = document.getElementById('fg-canvas');
+            const fgCtx = fgCanvas.getContext('2d');
+            let fgCw, fgCh;
+
+            function fgResize() {
+                fgCw = rightPanelFg.offsetWidth;
+                fgCh = rightPanelFg.offsetHeight;
+                fgCanvas.width = fgCw;
+                fgCanvas.height = fgCh;
+            }
+            window.addEventListener('resize', fgResize);
+            fgResize();
+
+            const fgFireworks = [];
+            const fgParticles = [];
+            let fgFrame = 0;
+            const fgRandom = (min, max) => Math.random() * (max - min) + min;
+
+            // --- FOREGROUND CLASSES (Identical logic, scoped to foreground) ---
+            class FgFirework {
+                constructor() {
+                    this.x = fgRandom(fgCw * 0.1, fgCw * 0.9);
+                    this.y = fgCh;
+                    this.targetY = fgRandom(fgCh * 0.1, fgCh * 0.5);
+
+                    // SLOWER RISING SPEED
+                    this.speed = fgRandom(7, 10);
+
+                    this.angle = -Math.PI / 2 + fgRandom(-0.2, 0.2);
+                    this.vx = Math.cos(this.angle) * this.speed;
+                    this.vy = Math.sin(this.angle) * this.speed;
+                    this.hue = fgRandom(0, 360);
+                    this.trail = [];
+                }
+                update(index) {
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 4) this.trail.shift();
+
+                    // LOWER GRAVITY
+                    this.vy += 0.06;
+
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.vy >= 0 || this.y <= this.targetY) {
+                        createFgParticles(this.x, this.y, this.hue);
+                        fgFireworks.splice(index, 1);
+                    }
+                }
+                draw() {
+                    fgCtx.beginPath();
+                    if (this.trail.length > 0) {
+                        fgCtx.moveTo(this.trail[0].x, this.trail[0].y);
+                        for (let point of this.trail) { fgCtx.lineTo(point.x, point.y); }
+                    }
+                    fgCtx.lineTo(this.x, this.y);
+                    fgCtx.strokeStyle = `hsl(${this.hue}, 100%, 50%)`;
+                    fgCtx.lineWidth = 2;
+                    fgCtx.stroke();
+                }
+            }
+
+            class FgParticle {
+                constructor(x, y, hue) {
+                    this.x = x; this.y = y; this.hue = hue;
+                    this.angle = fgRandom(0, Math.PI * 2);
+                    this.speed = fgRandom(1, 6);
+                    this.friction = 0.95; this.gravity = 0.05;
+                    this.vx = Math.cos(this.angle) * this.speed;
+                    this.vy = Math.sin(this.angle) * this.speed;
+                    this.alpha = 1; this.decay = fgRandom(0.005, 0.02);
+                }
+                update(index) {
+                    this.vx *= this.friction; this.vy *= this.friction;
+                    this.vy += this.gravity;
+                    this.x += this.vx; this.y += this.vy;
+                    this.alpha -= this.decay;
+                    if (this.alpha <= 0) fgParticles.splice(index, 1);
+                }
+                draw() {
+                    fgCtx.fillStyle = `hsla(${this.hue}, 100%, 60%, ${this.alpha})`;
+                    fgCtx.beginPath();
+                    fgCtx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                    fgCtx.fill();
+                }
+            }
+
+            function createFgParticles(x, y, hue) {
+                for (let i = 0; i < 80; i++) fgParticles.push(new FgParticle(x, y, hue));
+            }
+
+            // --- FOREGROUND ANIMATION LOOP ---
+            function fgAnimate() {
+                requestAnimationFrame(fgAnimate);
+                fgFrame++;
+
+                // Clear with transparency for foreground trails so they don't block Earth
+                fgCtx.globalCompositeOperation = 'destination-out';
+                fgCtx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+                fgCtx.fillRect(0, 0, fgCw, fgCh);
+                fgCtx.globalCompositeOperation = 'source-over';
+
+                // Spawn foreground fireworks slightly less frequently
+                if (fgFrame % 45 === 0) fgFireworks.push(new FgFirework());
+
+                fgFireworks.forEach((fw, index) => { fw.update(index); fw.draw(); });
+                fgParticles.forEach((p, index) => { p.update(index); p.draw(); });
+            }
+            fgAnimate();
+        })(); // End IIFE
+    </script>
+
+    <script>
+        (function () { // Wrap in an IIFE to avoid variable conflicts with the main script
+            const rightPanelFg = document.getElementById('left-panel');
+            const fgCanvas = document.getElementById('fg-2-canvas');
+            const fgCtx = fgCanvas.getContext('2d');
+            let fgCw, fgCh;
+
+            function fgResize() {
+                fgCw = rightPanelFg.offsetWidth;
+                fgCh = rightPanelFg.offsetHeight;
+                fgCanvas.width = fgCw;
+                fgCanvas.height = fgCh;
+            }
+            window.addEventListener('resize', fgResize);
+            fgResize();
+
+            const fgFireworks = [];
+            const fgParticles = [];
+            let fgFrame = 0;
+            const fgRandom = (min, max) => Math.random() * (max - min) + min;
+
+            // --- FOREGROUND CLASSES (Identical logic, scoped to foreground) ---
+            class FgFirework {
+                constructor() {
+                    this.x = fgRandom(fgCw * 0.1, fgCw * 0.9);
+                    this.y = fgCh;
+                    this.targetY = fgRandom(fgCh * 0.1, fgCh * 0.5); // Target slightly higher
+                    this.speed = fgRandom(11, 15); // Slightly faster
+                    this.angle = -Math.PI / 2 + fgRandom(-0.2, 0.2);
+                    this.vx = Math.cos(this.angle) * this.speed;
+                    this.vy = Math.sin(this.angle) * this.speed;
+                    this.hue = fgRandom(0, 360);
+                    this.trail = [];
+                }
+                update(index) {
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 4) this.trail.shift();
+                    this.vy += 0.15;
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.vy >= 0 || this.y <= this.targetY) {
+                        createFgParticles(this.x, this.y, this.hue);
+                        fgFireworks.splice(index, 1);
+                    }
+                }
+                draw() {
+                    fgCtx.beginPath();
+                    if (this.trail.length > 0) {
+                        fgCtx.moveTo(this.trail[0].x, this.trail[0].y);
+                        for (let point of this.trail) { fgCtx.lineTo(point.x, point.y); }
+                    }
+                    fgCtx.lineTo(this.x, this.y);
+                    fgCtx.strokeStyle = `hsl(${this.hue}, 100%, 50%)`;
+                    fgCtx.lineWidth = 2;
+                    fgCtx.stroke();
+                }
+            }
+
+            class FgParticle {
+                constructor(x, y, hue) {
+                    this.x = x; this.y = y; this.hue = hue;
+                    this.angle = fgRandom(0, Math.PI * 2);
+                    this.speed = fgRandom(1, 6);
+                    this.friction = 0.95; this.gravity = 0.05;
+                    this.vx = Math.cos(this.angle) * this.speed;
+                    this.vy = Math.sin(this.angle) * this.speed;
+                    this.alpha = 1; this.decay = fgRandom(0.005, 0.02);
+                }
+                update(index) {
+                    this.vx *= this.friction; this.vy *= this.friction;
+                    this.vy += this.gravity;
+                    this.x += this.vx; this.y += this.vy;
+                    this.alpha -= this.decay;
+                    if (this.alpha <= 0) fgParticles.splice(index, 1);
+                }
+                draw() {
+                    fgCtx.fillStyle = `hsla(${this.hue}, 100%, 60%, ${this.alpha})`;
+                    fgCtx.beginPath();
+                    fgCtx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                    fgCtx.fill();
+                }
+            }
+
+            function createFgParticles(x, y, hue) {
+                for (let i = 0; i < 80; i++) fgParticles.push(new FgParticle(x, y, hue));
+            }
+
+            // --- FOREGROUND ANIMATION LOOP ---
+            function fgAnimate() {
+                requestAnimationFrame(fgAnimate);
+                fgFrame++;
+
+                // Clear with transparency for foreground trails so they don't block Earth
+                fgCtx.globalCompositeOperation = 'destination-out';
+                fgCtx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+                fgCtx.fillRect(0, 0, fgCw, fgCh);
+                fgCtx.globalCompositeOperation = 'source-over';
+
+                // Spawn foreground fireworks slightly less frequently
+                if (fgFrame % 45 === 0) fgFireworks.push(new FgFirework());
+
+                fgFireworks.forEach((fw, index) => { fw.update(index); fw.draw(); });
+                fgParticles.forEach((p, index) => { p.update(index); p.draw(); });
+            }
+            fgAnimate();
+        })(); // End IIFE
+    </script>
+</body>
+
+</html>
